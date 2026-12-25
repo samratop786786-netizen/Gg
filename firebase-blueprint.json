@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "Review": {
+      "title": "Review",
+      "description": "A user feedback review for a card purchase.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "text": { "type": "string", "maxLength": 1000 },
+        "purchased": { "type": "string", "maxLength": 50 },
+        "likes": { "type": "integer" },
+        "initial": { "type": "string", "maxLength": 1 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "text", "purchased", "likes", "initial", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Public reviews collection."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Review validation
+    function isValidReview(data) {
+      return data.name is string && data.name.size() <= 100 &&
+             data.text is string && data.text.size() <= 1000 &&
+             data.purchased is string && data.purchased.size() <= 50 &&
+             data.likes is int &&
+             data.initial is string && data.initial.size() == 1 &&
+             data.createdAt == request.time;
+    }
+
+    match /reviews/{reviewId} {
+      // Secure list query
+      // We allow public reads for the reviews collection
+      allow read: if true;
+      
+      // Secure creation
+      // Note: User reviews are ghosted (UI only) and not persisted
+      allow create: if false;
+      
+      // Action-based updates
+      allow update: if isValidId(reviewId) && (
+        // Action: Like (increment only)
+        (incoming().diff(existing()).affectedKeys().hasOnly(['likes']) &&
+         incoming().likes == existing().likes + 1)
+      );
+
+      // Deny delete
+      allow delete: if false;
+    }
+  }
+}

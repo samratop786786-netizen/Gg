@@ -1,0 +1,6 @@
+{
+  "name": "WILD ZONE - Premium Cards & Services",
+  "description": "Get access to exclusive premium cards, custom VPNs, and expert setup guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
